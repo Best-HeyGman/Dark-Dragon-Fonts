@@ -196,8 +196,15 @@ GLYPH_TO_UNICODE = {
     87: 0x002C,  # ,
     88: 0x2022,  # •
     89: 0x0027,  # '
-    90: 0xE090, 91: 0xE091, 92: 0xE092,           # game icons (PUA)
-    93: 0xE093, 94: 0xE094, 95: 0xE095,           # game icons (PUA)
+    # 90-95 = CJK bracket pair set, identified by the font author via the
+    # glyph identification sheet (round 1): corner brackets and lenticular
+    # brackets, each as an opening/closing pair at adjacent indices.
+    90: 0x300C,  # 「 left corner bracket
+    91: 0x300D,  # 」 right corner bracket
+    92: 0x300E,  # 『 left white corner bracket
+    93: 0x300F,  # 』 right white corner bracket
+    94: 0x3010,  # 【 left black lenticular bracket
+    95: 0x3011,  # 】 right black lenticular bracket
     96: 0x00C0, 97: 0x00C1, 98: 0x00C2, 99: 0x00C3,
     100: 0x00C4, 101: 0x00C5, 102: 0x00C6, 103: 0x00C7,
     104: 0x00C8, 105: 0x00C9, 106: 0x00CA, 107: 0x00CB,
@@ -236,14 +243,14 @@ GLYPH_TO_UNICODE = {
     # quote ("Tómalo como un ‘no pierdas la esperanza""), so the previous
     # mapping to ’ (a closing mark) was wrong.
     159: 0x2018,  # ‘ left single quote
-    160: 0xE0A0,  # PUA icon
+    160: 0x00AA,  # ª feminine ordinal indicator (identified via glyph sheet, round 2)
     # 161 = ’ right single quote / apostrophe: the script uses byte 0xB1 as
     # the apostrophe in the German contraction "stimmt’s?".  (Previously
     # mapped to ´ acute accent; the slanted-tick shape reads as a curly
     # apostrophe at this pixel size, and ’ completes the quote set
     # ' ‘ ’ “ ” " together with glyphs 89/159/155/158/163.)
     161: 0x2019,  # ’ right single quote (apostrophe)
-    162: 0xE0A2,  # PUA icon
+    162: 0x0024,  # $ dollar sign (identified via glyph sheet, round 1; pixels show S-body + vertical bar)
     163: 0x0022,  # " double quote (confirmed via script: "Protokoll")
 }
 

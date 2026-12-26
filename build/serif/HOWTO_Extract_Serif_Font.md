@@ -100,7 +100,9 @@ The font contains **164 mapped characters**:
   (not included: `×`, `Ø`, `÷`, `ø`, and `ÿ` -- the font has `¿` instead of `ÿ`)
 - Latin Extended: `Œ`, `œ`
 - Symbols: `¡ ¿ ° • … ← ○ ★` and quotes (`' ‘ ’ “ ” "`)
-- 8 game-specific icons (mapped to Private Use Area)
+- 8 game-specific symbols, identified by the font author via glyph
+  identification sheets: the CJK bracket set 「」『』【】 (glyphs 90–95),
+  ª (160) and $ (162)
 
 **Not in the font:** `»` (right angle quote) — the game simply never uses it.
 
@@ -271,11 +273,11 @@ The full mapping (glyph index → Unicode) is in the build script
 | 56–81 | `a`–`z` |
 | 82–86 | `~ … ← ○ ★` |
 | 87–89 | `, • '` |
-| 90–95 | game icons (→ Private Use Area) |
+| 90–95 | 「 」 『 』 【 】 — CJK bracket pairs (identified via glyph sheet) |
 | 96–122 | `À Á Â Ã Ä Å Æ Ç È É Ê Ë Ì Í Î Ï Ñ Ò Ó Ô Õ Ö Ù Ú Û Ü ß` |
 | 123–150 | `à á â ã ä å æ ç è é ê ë ì í î ï ñ ò ó ô õ ö ù ú û ü ý ¿` |
 | 151–152 | `Œ œ` |
-| 153–163 | `¡ ; “ ° * ” ‘ ’ "` + 2 PUA icons |
+| 153–163 | `¡ ; “ ° * ” ‘ ’ "` + ª (160) and $ (162) (identified via glyph sheet) |
 | 164–255 | (unused / graphics data) |
 
 ### 6c. Verifying with the game's script data

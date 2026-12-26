@@ -31,8 +31,8 @@ name. The three member fonts keep their individual names:
 ### Dark Dragon Serif — dialogue
 
 The game's dialogue font: a variable-width 12×12 serif design with a full
-Latin-1 accent set (ä ö ü ß Å Æ Ç …), Œ/œ, ¿/¡, typographic quotes and a few
-game icons. `DarkDragonSerif-Regular.ttf` is the clean monochrome version
+Latin-1 accent set (ä ö ü ß Å Æ Ç …), Œ/œ, ¿/¡, typographic quotes, the CJK bracket set
+「」『』【】, ª and $. `DarkDragonSerif-Regular.ttf` is the clean monochrome version
 (fill letterforms only). The two **Shadow** variants are COLR v0 color fonts
 that reproduce the game's two-color look (fill + hard drop shadow) with the
 shadow in its own color; renderers without COLR support fall back to the
@@ -49,6 +49,9 @@ the same 8 px advance and the game lays text out in fixed columns, which
 makes it a natural fit for terminals, CLIs and tables. Letterforms are the
 white fill strokes only (the gray outline seen in-game is a rendering
 effect of the game, not part of the font).
+
+Five symbolic glyphs remain unidentified and are mapped to the Private
+Use Area (U+E000–U+E004) — see `build/mono/build_mono_ttf.py` for details.
 
 ![Mono preview](build/mono/DarkDragonMono_preview.png)
 

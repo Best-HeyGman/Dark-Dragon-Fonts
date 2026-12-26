@@ -95,9 +95,12 @@ Three evidence tiers were used (see `GLYPH_TO_UNICODE` in
    the confirmed ü (149) → **ö = U+00F6**. (An earlier mapping had ö on
    the wrong glyph; the calibrated re-analysis fixed ö, Ö, and the
    ordering inside every accent group.)
-3. **Best-effort / PUA** — symbolic glyphs that cannot be proven from
-   game data are mapped to plausible Unicode points (documented inline)
-   or to the Private Use Area U+E000–U+E006.
+3. **Author-identified / PUA** — symbolic glyphs were identified by the
+   font author via two glyph identification sheets (see the per-glyph
+   comments in `GLYPH_TO_UNICODE`): $, ★, →, 「 」, ẞ, ú, ¿, Œ œ, ¡, ;, “
+   and confirmations of ~ ├ ─ ┼ Ẽ plus all 8 grave/acute accent pairs.
+   Five glyphs remain unidentified and stay in the Private Use Area
+   U+E000–U+E004 (glyphs 24, 55, 87, 89, 157).
 
 Notable gaps: the font has **no** glyphs for `$ > [ \ ] ^ ` { }` and no
 **ù ú ß þ ð Ë Ý Þ** — do not expect them from this font.

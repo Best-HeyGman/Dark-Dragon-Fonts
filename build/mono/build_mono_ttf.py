@@ -209,7 +209,9 @@ def extract_tile(rom, glyph_index):
 #    included.  Glyph 0 is an all-zero tile and is skipped.
 # ----------------------------------------------------------------------
 
-PUA = 0xE000  # Private Use Area base for unidentified symbolic glyphs
+PUA = 0xE000  # Private Use Area base for the 5 glyphs that remain
+              # unidentified after the author's glyph identification
+              # sheets (rounds 1+2): g24, g55, g87, g89, g157 -> E000-E004
 
 GLYPH_TO_UNICODE = {
     1: 0x0020,                                    # space
@@ -227,29 +229,31 @@ GLYPH_TO_UNICODE = {
     20: 0x002E,  # .  (ra46)
     21: 0x002F,  # /  (ra47)
     22: 0x003A,  # :  (ra58)
-    23: PUA + 0,       # dense barred symbol, unidentified
-    24: 0x003C,  # <  (rounded open-right glyph; best-effort)
+    23: 0x0024,  # $ dollar sign (glyph sheet round 1; pixels: S-body + vertical bar)
+    24: PUA + 0,       # unidentified (round 1: ª, round 2: no idea -> PUA)
     25: 0x002A,  # *  (ra42)
     26: 0x003F,  # ?  (ra59)
     27: 0x0040,  # @  (ra60)
     **{28 + i: 0x0041 + i for i in range(26)},   # A-Z (confirmed on screen)
     54: 0x003D,  # =
-    55: 0x00B8,  # ¸ cedilla (isolated mark in LOWER half of cell; best-effort)
+    55: PUA + 1,       # tiny bottom-left mark, unidentified (glyph sheet rounds 1+2: no idea)
     56: 0x005F,  # _
     **{57 + i: 0x0061 + i for i in range(26)},   # a-z (confirmed on screen)
-    83: 0x007E,  # ~  (dashed wave; best-effort)
-    84: PUA + 1,       # triangle-with-feet symbol, unidentified
-    85: 0x271A,  # ✚ heavy greek cross (plus-shaped glyph; best-effort)
+    83: 0x007E,  # ~  tilde (confirmed via glyph sheet round 1)
+    84: 0x2605,  # ★ black star (glyph sheet round 2: 'This is the star')
+    85: 0x2192,  # → rightwards arrow (glyph sheet rounds 1+2: 'definitely the arrow';
+                # note: pixels read as a centered cross, but the author confirms
+                # it is used as an arrow in-game)
     86: 0x25CB,  # ○ circle (exact tile match ra279)
-    87: 0x2605,  # ★ star icon (best-effort)
+    87: PUA + 2,       # star-shaped icon, unidentified (round 1: ★, round 2: no idea -> PUA)
     88: 0x002C,  # ,  (ra44)
-    89: 0x00B7,  # · middle dot (diamond dot in lower half; best-effort)
+    89: PUA + 3,       # diamond dot, lower half (center row 5), unidentified (rounds 1+2: no idea)
     90: 0x0027,  # '  (ra39)
-    91: 0x02BC,  # ʼ modifier apostrophe (top stroke; best-effort)
-    92: 0x201A,  # ‚ single low quote (bottom comma tail, no top dot; best-effort)
-    93: 0x251C,  # ├ box drawing vertical+right (best-effort)
-    94: 0x2500,  # ─ box drawing horizontal (full-width bar; best-effort)
-    95: 0x253C,  # ┼ box drawing cross (best-effort)
+    91: 0x300C,  # 「 left corner bracket (glyph sheet round 1; pixels: top bar + left vertical)
+    92: 0x300D,  # 」 right corner bracket (glyph sheet round 1; pixels: right vertical + bottom bar)
+    93: 0x251C,  # ├ box drawings light vertical and right (confirmed via glyph sheet round 1)
+    94: 0x2500,  # ─ box drawings light horizontal (confirmed via glyph sheet round 1)
+    95: 0x253C,  # ┼ box drawings light vertical and horizontal (confirmed via glyph sheet round 1)
     96: 0x0060,  # ` grave accent (isolated mark, upper half)
     # Accented letters — identified by mask-view (fill+outline) shape
     # analysis of every glyph.  Accent marks calibrated on confirmed
@@ -269,7 +273,7 @@ GLYPH_TO_UNICODE = {
     105: 0x00C9, # É
     106: 0x00C8, # È
     107: 0x00CA, # Ê
-    108: 0x1EBC, # Ẽ (E + tilde mark, pixel-identical to Ñ/Ã/Õ marks; best-effort)
+    108: 0x1EBC, # Ẽ (E + tilde mark, pixel-identical to Ñ/Ã/Õ marks; confirmed via glyph sheet round 1)
     109: 0x00CC, # Ì
     110: 0x00CD, # Í
     111: 0x00CE, # Î
@@ -284,7 +288,8 @@ GLYPH_TO_UNICODE = {
     120: 0x00DA, # Ú
     121: 0x00DB, # Û
     122: 0x00DC, # Ü
-    123: PUA + 2,       # U + round blob mark (ring/breve/compact grave?); unidentified
+    123: 0x1E9E,  # ẞ latin capital letter sharp s (glyph sheet round 1; pixels: left stem + two bowls,
+                 # full cap height, differs from the font's B)
     124: 0x00E0, # à
     125: 0x00E1, # á
     126: 0x00E2, # â
@@ -308,19 +313,22 @@ GLYPH_TO_UNICODE = {
     144: 0x00F5, # õ
     145: 0x00F6, # ö  (umlaut mark pixel-identical to confirmed ü=149)
     146: 0x00F8, # ø (slash through o)
-    147: PUA + 3,       # second slashed-o variant ("/" slash); unidentified
+    147: 0x00FA,  # ú latin small letter u with acute (glyph sheet round 1; pixels: U-body +
+                 # acute-slope mark — an earlier slashed-o note was wrong)
     148: 0x00FB, # û
     149: 0x00FC, # ü (CONFIRMED in EWRAM string "Schütze" = 2E 3B 40 95 4C 52 3D)
     150: 0x00FD, # ý (y body + acute mark)
-    151: PUA + 4,       # ring-topped chalice shape, unidentified
-    152: PUA + 5,       # solid oval, unidentified
-    153: PUA + 6,       # dense blob, unidentified
-    154: 0x007C,  # | vertical bar (best-effort)
-    155: 0x00FF, # ÿ (y body + top mark; best-effort)
+    151: 0x00BF,  # ¿ inverted question mark (glyph sheet round 1; PROVEN: byte-exact 180°
+                 # rotation of the confirmed ? glyph 26)
+    152: 0x0152,  # Œ latin capital ligature OE (glyph sheet round 1; pixels: O + E joined)
+    153: 0x0153,  # œ latin small ligature oe (glyph sheet round 1; x-height pair of g152)
+    154: 0x00A1,  # ¡ inverted exclamation mark (glyph sheet round 1: '¡ or i'; PROVEN: byte-exact
+                 # 180° rotation of the confirmed ! glyph 12; differs from the font's i)
+    155: 0x003B,  # ; semicolon (glyph sheet round 1; pixels: dot on top + comma tail below)
     156: 0x00A8, # ¨ diaeresis
-    157: 0x2022, # • bullet (diamond dot, upper half; best-effort)
+    157: PUA + 4, # diamond dot, upper half (center row 2), unidentified (rounds 1+2: no idea)
     158: 0x0022, # " (ra34)
-    159: 0x2033, # ″ double prime (two diagonal marks; best-effort)
+    159: 0x201C, # “ left double quotation mark (glyph sheet round 1; two slanted marks at top)
 }
 
 # ----------------------------------------------------------------------
