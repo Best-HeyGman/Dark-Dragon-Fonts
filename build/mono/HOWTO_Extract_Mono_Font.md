@@ -97,13 +97,14 @@ Three evidence tiers were used (see `GLYPH_TO_UNICODE` in
    ordering inside every accent group.)
 3. **Author-identified / PUA** — symbolic glyphs were identified by the
    font author via two glyph identification sheets (see the per-glyph
-   comments in `GLYPH_TO_UNICODE`): $, ★, →, 「 」, ẞ, ú, ¿, Œ œ, ¡, ;, “
+   comments in `GLYPH_TO_UNICODE`): $, ★, →, 「 」, ß, ú, ¿, Œ œ, ¡, ;, “
    and confirmations of ~ ├ ─ ┼ Ẽ plus all 8 grave/acute accent pairs.
    Five glyphs remain unidentified and stay in the Private Use Area
    U+E000–U+E004 (glyphs 24, 55, 87, 89, 157).
 
-Notable gaps: the font has **no** glyphs for `$ > [ \ ] ^ ` { }` and no
-**ù ú ß þ ð Ë Ý Þ** — do not expect them from this font.
+Notable gaps: the font has **no** glyphs for `> [ \ ] ^ { }` and no
+**ù þ ð Ë Ý Þ** — do not expect them from this font. ($, _, `, ú and ß
+are present; ß lives at U+00DF after the author's correction.)
 
 ## 5. Build
 

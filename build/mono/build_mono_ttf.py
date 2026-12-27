@@ -288,8 +288,9 @@ GLYPH_TO_UNICODE = {
     120: 0x00DA, # Ú
     121: 0x00DB, # Û
     122: 0x00DC, # Ü
-    123: 0x1E9E,  # ẞ latin capital letter sharp s (glyph sheet round 1; pixels: left stem + two bowls,
-                 # full cap height, differs from the font's B)
+    123: 0x00DF,  # ß latin small letter sharp s (germandbls) — author correction after
+                 # round 1: the German scharfes S belongs at U+00DF, not U+1E9E (capital ẞ).
+                 # Pixels: left stem + two bowls, ascender height, differs from the font's B.
     124: 0x00E0, # à
     125: 0x00E1, # á
     126: 0x00E2, # â
